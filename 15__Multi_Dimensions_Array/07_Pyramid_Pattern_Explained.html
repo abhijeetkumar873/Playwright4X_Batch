@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pyramid Pattern Explained</title>
+  <style>
+    :root {
+      --bg: #f5f7ff;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --secondary: #8b5cf6;
+      --accent: #22c55e;
+      --warning: #f59e0b;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(79, 70, 229, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #fef7ff);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.1rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 12px;
+      padding: 18px;
+      overflow: auto;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .output-box {
+      background: #0f172a;
+      color: #ecfeff;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 1.7rem;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-align: center;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+    }
+
+    .step p, .step li {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .legend {
+      margin-top: 26px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .legend ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .blue { background: #dbeafe; color: #1d4ed8; }
+    .green { background: #dcfce7; color: #15803d; }
+    .amber { background: #fef3c7; color: #b45309; }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⭐ Pyramid Pattern Explained</h1>
+      <p class="subtitle">ELI5 style: how this code builds a triangle of stars</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Original JavaScript Code</h2>
+        <pre>let n = 3;
+
+for(let i = 1; i <= n; i++) {
+  let row = "";
+
+  for(let j = 1; j <= n - i; j++) {
+    row += " ";
+  }
+
+  for(let j = 1; j <= 2 * i - 1; j++) {
+    row = row + "*";
+  }
+
+  console.log(row);
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Live Output</h2>
+        <div class="output-box" id="patternOutput"></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">Step 1</div>
+        <h3>Start with n = 3</h3>
+        <p>This means: “I want 3 rows in my pyramid.”</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 2</div>
+        <h3>Outer loop</h3>
+        <p>The loop runs 3 times because <strong>i = 1, 2, 3</strong>. Each time, it makes one row of the pyramid.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 3</div>
+        <h3>Add spaces</h3>
+        <p>This loop adds spaces before the stars: <strong>n - i</strong>.</p>
+        <p>Example: row 1 gets 2 spaces, row 2 gets 1 space, row 3 gets 0 spaces.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 4</div>
+        <h3>Add stars</h3>
+        <p>This loop adds stars: <strong>2 * i - 1</strong>.</p>
+        <p>Row 1 gets 1 star, row 2 gets 3 stars, row 3 gets 5 stars.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 5</div>
+        <h3>Print the row</h3>
+        <p>Each finished row is printed on the console using <strong>console.log(row)</strong> so we can see the triangle.</p>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="badge blue">Easy idea</div>
+      <ul>
+        <li><strong>Row 1:</strong> 2 spaces + 1 star = <code>  *</code></li>
+        <li><strong>Row 2:</strong> 1 space + 3 stars = <code> ***</code></li>
+        <li><strong>Row 3:</strong> 0 spaces + 5 stars = <code>*****</code></li>
+        <li><strong>Final result:</strong> a centered pyramid.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const n = 3;
+    let output = "";
+    const steps = [];
+
+    for (let i = 1; i <= n; i++) {
+      let row = "";
+      const spaces = n - i;
+      const stars = 2 * i - 1;
+
+      for (let j = 1; j <= spaces; j++) {
+        row += " ";
+      }
+
+      for (let j = 1; j <= stars; j++) {
+        row += "*";
+      }
+
+      output += row + "\n";
+      steps.push({ row: i, spaces, stars, line: row });
+    }
+
+    document.getElementById("patternOutput").textContent = output;
+
+    console.log("Pattern generated on page load:");
+    console.log(output);
+  </script>
+</body>
+</html>
