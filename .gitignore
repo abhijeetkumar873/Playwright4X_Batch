@@ -1,20 +1,26 @@
-# OS Files
+# OS files
 .DS_Store
 Thumbs.db
 
-# Build & Dependency Artifacts
+# Build and dependency artifacts
 target/
-*.class
-node_modules/
 dist/
+node_modules/
+*.class
 
-# IDE & Editor Files
+# IDE files
 .idea/
 *.iml
-.vscode/
 
-# Logs & Reports
+# Logs and reports
 logs/
 *.log
 reports/ExecutionReport_*.html
 reports/screenshots/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

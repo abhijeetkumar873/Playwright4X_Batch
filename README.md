@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Learn JavaScript, TypeScript & Playwright (4x)
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow)
@@ -40,6 +39,7 @@ A chapter-by-chapter learning repo for testers moving into JavaScript, TypeScrip
   - [22: Comparison Operators (Loose vs Strict)](#22-comparison-operators-loose-vs-strict)
   - [23: Logical Operators](#23-logical-operators)
   - [24: Confusing Comparisons](#24-confusing-comparisons)
+- [Chapters 19–30: Async, OOP, TypeScript and Playwright](#chapters-19-30-async-oop-typescript-and-playwright)
 - [Coming Up](#coming-up)
 
 ---
@@ -52,8 +52,10 @@ flowchart LR
     C1 --> C2["02 Keywords and Identifiers<br/>var/let/const, naming, comments"]:::done
     C2 --> C3["03 Literals<br/>null, undefined, numbers, BigInt"]:::done
     C3 --> C4["04 Operators<br/>arithmetic, comparison, logical"]:::progress
-    C4 --> TS["TypeScript"]:::planned
-    TS --> PW["Playwright"]:::planned
+    C4 --> AA["Async/Await and Modules"]:::done
+    AA --> OOP["Classes and OOP"]:::done
+    OOP --> PW["Playwright"]:::done
+    PW --> TS["TypeScript and Abstraction"]:::progress
 
     classDef done fill:#d1fae5,stroke:#059669,color:#064e3b
     classDef progress fill:#fef3c7,stroke:#d97706,color:#78350f
@@ -71,6 +73,18 @@ flowchart LR
 | 02 | Keywords and Identifiers | [02_chapter_JS_Keywrods_Identifiers](02_chapter_JS_Keywrods_Identifiers/) | ✅ Done | How V8 runs code, `var`/`let`/`const`, identifier rules, naming conventions, comments |
 | 03 | Literals | [03_chapter_JS_Literals](03_chapter_JS_Literals/) | ✅ Done | `typeof`, `null` vs `undefined`, number bases, exponents, numeric separators, BigInt, `Infinity`, `NaN` |
 | 04 | Operators | [04_chapter_JS_Operators](04_chapter_JS_Operators/) | 🟡 In progress | Data types, assignment, arithmetic, `==` vs `===`, `&&` `\|\|` `!`, coercion traps |
+| 19 | Async/Await | [19_Async_Await](19_Async_Await/) | ✅ Done | Async functions, sequential and parallel execution, Playwright async patterns, practice questions |
+| 20 | Export/Import | [20_Export_Import](20_Export_Import/) | ✅ Done | JavaScript modules, named/default exports, shared utilities and logging |
+| 21 | Classes and Objects | [21_Class_Objects](21_Class_Objects/) | ✅ Done | Class declarations, objects, and instances |
+| 22 | Playwright | [22_Playwright](22_Playwright/) | ✅ Done | Playwright configuration and example browser tests |
+| 23 | Class/Object/Constructor | [23_Class_Object_Constructor](23_Class_Object_Constructor/) | ✅ Done | Constructors, static and private/public members, practical examples |
+| 24 | OOP Encapsulation | [24_OOPs_Encapsulation](24_OOPs_Encapsulation/) | ✅ Done | Encapsulation concepts, examples, and exercises |
+| 25 | OOP Inheritance | [25_OOPs_Inheritance](25_OOPs_Inheritance/) | ✅ Done | Single, multilevel, multiple/mixin, and hybrid inheritance examples |
+| 26 | OOP Polymorphism | [26_OOPs_Polymorphism](26_OOPs_Polymorphism/) | ✅ Done | Compile-time and runtime polymorphism examples |
+| 27 | Interview Questions | [27_IQ](27_IQ/) | ✅ Done | JavaScript and OOP practice questions |
+| 28 | TypeScript Basics | [28_Typescript](28_Typescript/) | ✅ Done | Type annotations and basic TypeScript examples |
+| 29 | TypeScript Functions | [29_Typescript](29_Typescript/) | ✅ Done | Basic types, functions, and TypeScript practice |
+| 30 | Interfaces and Enums | [30_Abstraction_OOPs](30_Abstraction_OOPs/) | 🟡 In progress | Interfaces, readonly properties, API shapes, enums, and abstraction examples |
 
 ---
 
@@ -122,16 +136,26 @@ LearnJSTSPlaywright4x/
 
 ## Getting Started
 
-You only need [Node.js](https://nodejs.org/) 18 or newer. No `npm install` yet.
+Install [Node.js](https://nodejs.org/) 18 or newer, then install the project dependencies:
 
 ```bash
-git clone https://github.com/PramodDutta/LearnJSTSPlaywright4x.git
-cd LearnJSTSPlaywright4x
-node --version                              # v18+ (tested on v22)
-node 01_chapter_JS_Basics/01_HelloWorld.js  # Hello World!
+npm install
 ```
 
-Every lesson file runs the same way: `node <chapter folder>/<file>.js`.
+Run JavaScript lessons with Node:
+
+```bash
+node 01_chapter_JS_Basics/01_HelloWorld.js
+```
+
+Run TypeScript lessons from the repository root with `ts-node`:
+
+```bash
+npx ts-node 29_Typescript/01.ts
+```
+
+Compile the TypeScript project using the root `tsconfig.json` with `npx tsc`.
+Run Playwright tests with `npx playwright test`.
 
 ---
 
@@ -973,8 +997,23 @@ console.log("" === "0"); // false
 
 ## Coming Up
 
-- **Chapter 04: Operators** continues: `25_CC.js` is still empty.
-- Then TypeScript, then Playwright.
-=======
-# Playwright4X_Batch
->>>>>>> 09d727733ae153d5e423314b56d0dca11fa8c6d3
+Continue adding TypeScript lessons and abstraction examples in Chapter 30, then expand the Playwright examples and exercises.
+
+## Chapters 19–30: Async, OOP, TypeScript and Playwright
+
+The later folders extend the JavaScript foundations with asynchronous programming, modules, object-oriented programming, browser automation, and TypeScript. Each folder contains small standalone lessons and practice examples.
+
+| Folder | Topics |
+|:--|:--|
+| [19_Async_Await](19_Async_Await/) | Async/await, execution order, Playwright examples, and Q&A |
+| [20_Export_Import](20_Export_Import/) | ES modules, reusable helpers, and logging |
+| [21_Class_Objects](21_Class_Objects/) | Classes, objects, and instances |
+| [22_Playwright](22_Playwright/) | Playwright test configuration and example tests |
+| [23_Class_Object_Constructor](23_Class_Object_Constructor/) | Constructors, access modifiers, static members, and practice |
+| [24_OOPs_Encapsulation](24_OOPs_Encapsulation/) | Encapsulation examples and exercises |
+| [25_OOPs_Inheritance](25_OOPs_Inheritance/) | Inheritance patterns, mixins, and exercises |
+| [26_OOPs_Polymorphism](26_OOPs_Polymorphism/) | Compile-time and runtime polymorphism |
+| [27_IQ](27_IQ/) | Interview questions and practice |
+| [28_Typescript](28_Typescript/) | TypeScript type annotations |
+| [29_Typescript](29_Typescript/) | TypeScript basics and functions |
+| [30_Abstraction_OOPs](30_Abstraction_OOPs/) | Interfaces, readonly data, API models, and enums |
